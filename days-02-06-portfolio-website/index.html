@@ -32,13 +32,36 @@
 
     <section id="projects">
       <h2>Projects</h2>
+      <p>Real projects from the 30-day challenge — done, in progress, and up next. Filter them below.</p>
+      <div class="filter-bar" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="done">Done</button>
+        <button type="button" class="filter-btn" data-filter="in-progress">In progress</button>
+        <button type="button" class="filter-btn" data-filter="planned">Up next</button>
+      </div>
+      <p id="filter-status" aria-live="polite">Showing all 3 projects.</p>
       <div class="project-grid">
-        <article class="project-card">
+        <article class="project-card" data-status="done">
+          <span class="badge badge-done">Done</span>
           <h3>Day 1 — Password Generator</h3>
-          <p>A Python CLI that generates cryptographically random passwords.</p>
+          <p>A Python CLI that generates cryptographically random passwords, with length and symbol options.</p>
+          <p class="tags"><span class="tag">Python</span> <span class="tag">CLI</span></p>
           <a href="../day-01-password-generator/">View on GitHub</a>
         </article>
-        <!-- More projects will be added here on Days 3–6 -->
+        <article class="project-card" data-status="in-progress">
+          <span class="badge badge-progress">In progress</span>
+          <h3>Days 2–6 — Portfolio Website</h3>
+          <p>This site — built day by day: structure, styling, this projects section, responsive layout, then the contact form.</p>
+          <p class="tags"><span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">JavaScript</span></p>
+          <span class="card-note">You are looking at it.</span>
+        </article>
+        <article class="project-card" data-status="planned">
+          <span class="badge badge-planned">Up next</span>
+          <h3>Day 7 — Unit Converter</h3>
+          <p>Next small project after the portfolio: convert length, weight and temperature in the browser.</p>
+          <p class="tags"><span class="tag">Web</span> <span class="tag">JavaScript</span></p>
+          <a href="../README.md">See the full 30-day list</a>
+        </article>
       </div>
     </section>
 
