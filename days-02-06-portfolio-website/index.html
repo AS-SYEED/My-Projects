@@ -48,10 +48,10 @@
           <p class="tags"><span class="tag">Python</span> <span class="tag">CLI</span></p>
           <a href="../day-01-password-generator/">View on GitHub</a>
         </article>
-        <article class="project-card" data-status="in-progress">
-          <span class="badge badge-progress">In progress</span>
+        <article class="project-card" data-status="done">
+          <span class="badge badge-done">Done</span>
           <h3>Days 2–6 — Portfolio Website</h3>
-          <p>This site — built day by day: structure, styling, this projects section, responsive layout, then the contact form.</p>
+          <p>This site — built day by day: structure, styling, projects section, responsive layout, and a working contact form.</p>
           <p class="tags"><span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">JavaScript</span></p>
           <span class="card-note">You are looking at it.</span>
         </article>
@@ -67,16 +67,26 @@
 
     <section id="contact">
       <h2>Contact</h2>
-      <form id="contact-form">
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" required>
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required>
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="4" required></textarea>
+      <p>Send a message — it is checked here in the browser and saved in this browser for now (no server yet).</p>
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required minlength="2" maxlength="80" placeholder="Your name" aria-describedby="name-error">
+          <p class="field-error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required maxlength="120" placeholder="you@example.com" aria-describedby="email-error">
+          <p class="field-error" id="email-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required minlength="10" maxlength="1000" placeholder="What would you like to say?" aria-describedby="message-error"></textarea>
+          <p class="field-error" id="message-error" aria-live="polite"></p>
+        </div>
         <button type="submit">Send</button>
       </form>
-      <p id="form-status"></p>
+      <p id="form-status" aria-live="polite"></p>
     </section>
   </main>
 

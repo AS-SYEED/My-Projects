@@ -1,9 +1,67 @@
-// Day 2 — structure only. Contact form handling comes on Day 6.
+// Day 6 — contact form: validate in the browser, then save the message
+// in this browser's localStorage. There is no server yet, so nothing is
+// sent anywhere — the README says so, and the success message says so too.
 
-document.getElementById("contact-form").addEventListener("submit", (event) => {
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const fields = {
+  name: {
+    input: document.getElementById("name"),
+    error: document.getElementById("name-error"),
+    check: (v) => (v.trim().length >= 2 ? "" : "Please enter your name (at least 2 characters)."),
+  },
+  email: {
+    input: document.getElementById("email"),
+    error: document.getElementById("email-error"),
+    check: (v) =>
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
+        ? ""
+        : "Please enter a valid email address, like you@example.com.",
+  },
+  message: {
+    input: document.getElementById("message"),
+    error: document.getElementById("message-error"),
+    check: (v) => (v.trim().length >= 10 ? "" : "Please write a message of at least 10 characters."),
+  },
+};
+
+function validateField(field) {
+  const message = field.check(field.input.value);
+  field.error.textContent = message;
+  field.input.classList.toggle("invalid", message !== "");
+  field.input.setAttribute("aria-invalid", message !== "" ? "true" : "false");
+  return message === "";
+}
+
+// Clear the error for a field as soon as the user fixes it.
+Object.values(fields).forEach((field) => {
+  field.input.addEventListener("input", () => {
+    if (field.error.textContent) validateField(field);
+  });
+});
+
+contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  document.getElementById("form-status").textContent =
-    "Thanks! The form will be wired up on Day 6.";
+  const allValid = Object.values(fields).map(validateField).every(Boolean);
+  if (!allValid) {
+    formStatus.textContent = "Please fix the highlighted fields and try again.";
+    formStatus.className = "error";
+    return;
+  }
+
+  const entry = {
+    name: fields.name.input.value.trim(),
+    email: fields.email.input.value.trim(),
+    message: fields.message.input.value.trim(),
+    sentAt: new Date().toISOString(),
+  };
+  const saved = JSON.parse(localStorage.getItem("portfolio-messages") || "[]");
+  saved.push(entry);
+  localStorage.setItem("portfolio-messages", JSON.stringify(saved));
+
+  formStatus.textContent = `Thanks, ${entry.name}! Your message was saved in this browser — no server yet, so it stays on this device.`;
+  formStatus.className = "success";
+  contactForm.reset();
 });
 
 // Day 4 — filter the project cards by status.
