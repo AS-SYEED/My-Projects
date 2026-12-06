@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter — Day 7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Unit Converter</h1>
+    <p>Day 7 of the 30-day challenge — convert length, weight and temperature in the browser. No server, no sign-up.</p>
+
+    <div class="tabs" role="group" aria-label="Conversion category">
+      <button type="button" class="tab active" data-category="length">Length</button>
+      <button type="button" class="tab" data-category="weight">Weight</button>
+      <button type="button" class="tab" data-category="temperature">Temperature</button>
+    </div>
+
+    <div class="converter">
+      <label for="amount">Amount</label>
+      <input id="amount" type="number" value="1" min="0" step="any">
+
+      <label for="from-unit">From</label>
+      <select id="from-unit"></select>
+
+      <button type="button" id="swap" aria-label="Swap units">&#8646;</button>
+
+      <label for="to-unit">To</label>
+      <select id="to-unit"></select>
+
+      <p id="result" aria-live="polite"></p>
+    </div>
+
+    <p class="note"><a href="../days-02-06-portfolio-website/">Back to the portfolio</a> · <a href="../README.md">Full 30-day list</a></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
