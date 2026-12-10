@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App — Day 9</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>To-Do List</h1>
+    <p>Day 9 of the 30-day projects: add tasks and see them listed.
+      Complete / delete comes on Day 10, filters on Day 11, and saving
+      in the browser on Day 12.</p>
+
+    <form id="add-form" novalidate>
+      <label for="task-input">New task</label>
+      <input id="task-input" type="text" maxlength="200"
+             placeholder="e.g. Buy milk" autocomplete="off">
+      <button type="submit">Add task</button>
+      <p id="error" class="error" aria-live="polite"></p>
+    </form>
+
+    <p id="count" aria-live="polite">0 tasks</p>
+    <ul id="task-list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
