@@ -1,4 +1,4 @@
-/* Day 9 — to-do app, add + list. Same dark theme + gold accent as the portfolio. */
+/* Day 10 — to-do app, complete + delete. Same dark theme + gold accent as the portfolio. */
 
 :root {
   --bg: #0f1115;
@@ -86,10 +86,44 @@ button:hover { filter: brightness(1.1); }
 }
 
 #task-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
   padding: 0.7rem 0.9rem;
   margin-bottom: 0.5rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   overflow-wrap: anywhere;
+}
+
+#task-list li input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#task-list .task-text { flex: 1 1 auto; }
+
+#task-list li.done .task-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+#task-list button.delete {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+#task-list button.delete:hover {
+  background: var(--danger);
+  color: #141414;
+  filter: none;
 }
